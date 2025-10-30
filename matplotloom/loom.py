@@ -9,51 +9,6 @@ import matplotlib.animation as anim
 from IPython.display import Video, Image
 
 class Loom:
-    def __init__(
-        self,
-        output_filepath: Union[Path, str],
-        frames_directory: Union[Path, str, None] = None,
-        fps: int = 30,
-        keep_frames: bool = False,
-        overwrite: bool = False,
-        verbose: bool = False,
-        parallel: bool = False,
-        savefig_kwargs: dict = {}
-    ) -> None:
-        self.output_filepath = Path(output_filepath)
-        self.fps = fps
-        self.keep_frames = keep_frames
-        self.overwrite = overwrite
-        self.verbose = verbose
-        self.parallel = parallel
-        self.savefig_kwargs = savefig_kwargs
-        
-        self._temp_dir = None
-        if frames_directory is None:
-            self._temp_dir = TemporaryDirectory()
-            self.frames_directory = Path(self._temp_dir.name)
-        else:
-            self.frames_directory = Path(frames_directory)
-
-        if not self.parallel:
-            self.frame_counter = 0
-        else:
-            # We don't use the frame counter in parallel mode.
-            self.frame_counter = None
-
-        self.frame_filepaths = []
-        self.file_format = self.output_filepath.suffix[1:]
-
-        self.output_directory = self.output_filepath.parent
-        self.output_directory.mkdir(parents=True, exist_ok=True)
-        self.frames_directory.mkdir(parents=True, exist_ok=True)
-
-        if self.verbose:
-            print(f"output_filepath: {self.output_filepath}")
-            print(f"frames_directory: {self.frames_directory}")
-        
-        if self.output_filepath.exists() and not self.overwrite:
-            raise FileExistsError(f"Output file '{self.output_filepath}' already exists. Set `overwrite=True` to overwrite the file.")
     
     def __enter__(self):
         return self
