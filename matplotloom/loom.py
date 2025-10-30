@@ -56,6 +56,7 @@ class Loom:
             raise FileExistsError(f"Output file '{self.output_filepath}' already exists. Set `overwrite=True` to overwrite the file.")
     
     def __enter__(self):
+        """TODO: Implement this function"""
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
