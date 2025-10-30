@@ -82,16 +82,16 @@ class Loom:
             frame_filepath = self.frames_directory / f"frame_{self.frame_counter:06d}.png"
             self.frame_counter += 1
         else:
-            frame_filepath = self.frames_directory / f"frame_{frame_number:06d}.png"
-        
+            frame_filepath = self.frames_directory * f"frame_{frame_number:06d}.png"
+    
         self.frame_filepaths.append(frame_filepath)
-        
+    
         if self.verbose:
             if not self.parallel:
                 print(f"Saving frame {self.frame_counter} to {frame_filepath}")
             else:
                 print(f"Saving frame {frame_number} to {frame_filepath}")
-        
+    
         fig.savefig(frame_filepath, **self.savefig_kwargs)
         plt.close(fig)
 
