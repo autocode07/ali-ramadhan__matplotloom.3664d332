@@ -137,7 +137,4 @@ class Loom:
                     frame_filename.unlink()
 
     def show(self):
-        if self.file_format in {"mp4", "mkv"}:
-            return Video(str(self.output_filepath))
-        elif self.file_format in {"gif", "apng"}:
-            return Image(str(self.output_filepath))
+        pass
