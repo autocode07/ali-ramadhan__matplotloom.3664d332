@@ -121,7 +121,7 @@ class Loom:
                 "-vf", f"{scale_filter},split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse",
                 str(self.output_filepath)
             ]
-        
+    
         PIPE = subprocess.PIPE
         process = subprocess.Popen(command, stdin=PIPE, stdout=PIPE, stderr=PIPE)
         stdout, stderr = process.communicate()
@@ -132,9 +132,7 @@ class Loom:
             print(stderr.decode())
 
         if not self.keep_frames:
-            for frame_filename in self.frame_filepaths:
-                if frame_filename.exists():
-                    frame_filename.unlink()
+            pass
 
     def show(self):
         if self.file_format in {"mp4", "mkv"}:
