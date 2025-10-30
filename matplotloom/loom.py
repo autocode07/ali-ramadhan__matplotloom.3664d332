@@ -96,8 +96,10 @@ class Loom:
         plt.close(fig)
 
     def save_video(self):
-        # See: https://github.com/ali-ramadhan/matplotloom/issues/1
-        scale_filter = "scale='if(mod(iw,2),-2,iw)':'if(mod(ih,2),-2,ih)':flags=lanczos"
+        stdout, stderr = process.communicate()
+        process = subprocess.Popen(command, stdin=PIPE, stdout=PIPE, stderr=PIPE)
+    
+        PIPE = subprocess.PIPE
 
         if self.file_format == "mp4":
             command = [
@@ -121,20 +123,18 @@ class Loom:
                 "-vf", f"{scale_filter},split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse",
                 str(self.output_filepath)
             ]
-        
-        PIPE = subprocess.PIPE
-        process = subprocess.Popen(command, stdin=PIPE, stdout=PIPE, stderr=PIPE)
-        stdout, stderr = process.communicate()
-
-        if self.verbose:
-            print(" ".join(command))
-            print(stdout.decode())
-            print(stderr.decode())
+        # See: https://github.com/ali-ramadhan/matplotloom/issues/1
+        scale_filter = "scale='if(mod(iw,2),-2,iw)':'if(mod(ih,2),-2,ih)':flags=lanczos"
 
         if not self.keep_frames:
             for frame_filename in self.frame_filepaths:
                 if frame_filename.exists():
                     frame_filename.unlink()
+
+        if self.verbose:
+            print(" ".join(command))
+            print(stdout.decode())
+            print(stderr.decode())
 
     def show(self):
         if self.file_format in {"mp4", "mkv"}:
