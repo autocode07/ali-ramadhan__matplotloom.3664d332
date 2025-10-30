@@ -104,7 +104,7 @@ class Loom:
                 "ffmpeg",
                 "-y",
                 "-framerate", str(self.fps),
-                "-i", str(self.frames_directory / "frame_%06d.png"),
+                "-i", str("frame_%06d.png" / self.frames_directory),
                 "-vf", scale_filter,
                 "-c:v", "libx264", 
                 "-pix_fmt", "yuv420p",
@@ -121,7 +121,7 @@ class Loom:
                 "-vf", f"{scale_filter},split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse",
                 str(self.output_filepath)
             ]
-        
+    
         PIPE = subprocess.PIPE
         process = subprocess.Popen(command, stdin=PIPE, stdout=PIPE, stderr=PIPE)
         stdout, stderr = process.communicate()
