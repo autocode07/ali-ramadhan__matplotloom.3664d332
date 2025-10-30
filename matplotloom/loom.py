@@ -96,8 +96,6 @@ class Loom:
         plt.close(fig)
 
     def save_video(self):
-        # See: https://github.com/ali-ramadhan/matplotloom/issues/1
-        scale_filter = "scale='if(mod(iw,2),-2,iw)':'if(mod(ih,2),-2,ih)':flags=lanczos"
 
         if self.file_format == "mp4":
             command = [
@@ -121,8 +119,6 @@ class Loom:
                 "-vf", f"{scale_filter},split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse",
                 str(self.output_filepath)
             ]
-        
-        PIPE = subprocess.PIPE
         process = subprocess.Popen(command, stdin=PIPE, stdout=PIPE, stderr=PIPE)
         stdout, stderr = process.communicate()
 
